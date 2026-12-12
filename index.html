@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clockwork Realm</title>
+  <link rel="icon" href="data:," />
+  <style>
+    /* Cinzel and Uncial Antiqua: SIL Open Font License, self-hosted from Google Fonts */
+    @font-face { font-family: 'Cinzel'; src: url(/fonts/cinzel.woff2) format('woff2'); font-weight: 400 900; font-display: block; }
+    @font-face { font-family: 'Uncial Antiqua'; src: url(/fonts/uncial-antiqua.woff2) format('woff2'); font-display: block; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    canvas { display: block; }
+    #credits { position: fixed; inset: 0; pointer-events: none; font-family: 'Cinzel', serif; }
+    .credit { position: absolute; opacity: 0; color: #f0dcae; text-shadow: 0 0 6px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,1); }
+    .credit.centre { transform: translateX(-50%); text-align: center; }
+    .credit .line { display: flex; align-items: center; gap: 0.9vw; margin-bottom: 0.35vw; }
+    .credit.centre .line { justify-content: center; }
+    .credit .line.stack { flex-direction: column; gap: 1.3vw; }
+    .credit .lockup { width: 36vw; height: auto; filter: drop-shadow(0 0 0.6vw rgba(232,194,122,.3)); }
+    .credit a.link { pointer-events: auto; color: #cdb995; text-decoration: none; font-size: 1.05vw; letter-spacing: 0.3em; }
+    .credit a.link:hover, .credit a.link:focus-visible { color: #f6e6bc; }
+    .credit .sigil, .credit .nosigil { flex: none; width: 2.3vw; height: 2.3vw; }
+    .credit .sigil { background-size: 86% 86%, cover; background-position: center; background-repeat: no-repeat; outline: 1px solid rgba(220,180,120,.55); outline-offset: 2px; box-shadow: 0 0 6px rgba(0,0,0,.8); }
+    .credit .nosigil { width: 0; }
+    .credit .txt { display: flex; flex-direction: column; line-height: 1.05; }
+    .credit small { font-size: 0.8vw; letter-spacing: 0.32em; text-transform: uppercase; color: #cdb995; margin-bottom: 0.15vw; }
+    .credit b { font-weight: 400; font-size: 2.3vw; letter-spacing: 0.22em; font-variant: small-caps; color: #f6e6bc; }
+    #ui { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; font: 12px/1 system-ui, sans-serif; color: #cdb995; }
+    #ui button { background: rgba(20,14,10,.7); color: #e9d9b6; border: 1px solid rgba(220,180,120,.4); border-radius: 4px; padding: 6px 10px; font: inherit; cursor: pointer; }
+    #ui button:focus-visible { outline: 2px solid #e9d9b6; }
+    #time { opacity: .6; min-width: 3.5em; text-align: right; }
+    #ui select { background: rgba(20,14,10,.7); color: #e9d9b6; border: 1px solid rgba(220,180,120,.4); border-radius: 4px; padding: 5px 6px; font: inherit; }
+    #hint { opacity: .75; }
+    @media (max-width: 600px) { #ui { left: 16px; flex-wrap: wrap; justify-content: flex-end; } #hint { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="credits" aria-hidden="true"></div>
+  <div id="ui">
+    <span id="time">0.0s</span>
+    <span id="hint" hidden>drag to move · right-drag to turn · wheel to zoom · WASD</span>
+    <select id="place" aria-label="Watch the titles or explore a place"><option value="">Watch the titles</option></select>
+    <button id="sound" type="button" title="The title music (or a synthesized clockwork score)">Sound off</button>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules
+dist
+.world-check
+compare
+refs/*.mp4
+refs/**/*.jpg
+docs/*.png
+recording
+public/audio
+.DS_Store
+__pycache__
