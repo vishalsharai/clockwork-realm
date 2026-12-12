@@ -84,17 +84,18 @@ export function buildAstrolabe() {
   const title = new THREE.Group();
   const wood = toTex(woodCanvas(61, '#3a2a1f', 1024, 256), { repeat: [3, 1] });
   const barMat = new THREE.MeshStandardMaterial({ map: wood, bumpMap: wood, bumpScale: 1.5, roughness: 0.55, metalness: 0.35 });
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(58, 4.4, 0.9), barMat); title.add(bar);
-  for (const y of [-2.3, 2.3]) { const e = new THREE.Mesh(new THREE.BoxGeometry(58, 0.22, 1.1), rimMat); e.position.y = y; title.add(e); }
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(58, 5.4, 0.9), barMat); title.add(bar);
+  for (const y of [-2.8, 2.8]) { const e = new THREE.Mesh(new THREE.BoxGeometry(58, 0.22, 1.1), rimMat); e.position.y = y; title.add(e); }
   const medTex = toTex(medallionCanvas());
   const medFace = new THREE.MeshStandardMaterial({ map: medTex, bumpMap: medTex, bumpScale: 2, roughness: 0.6, metalness: 0.2, color: 0x5e4e40, envMapIntensity: 0.4 });
-  const med = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.7, 96), [rimMat, medFace, medFace]);
+  const MR = 7.2; // the medallion sits behind the bar, smaller than the frame, as in the reference
+  const med = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, 0.7, 96), [rimMat, medFace, medFace]);
   med.rotation.x = Math.PI / 2; med.position.z = -0.3; title.add(med);
-  const medRim = new THREE.Mesh(new THREE.TorusGeometry(10, 0.4, 10, 128), rimMat); medRim.position.z = 0.05; title.add(medRim);
-  const text = new THREE.Mesh(new THREE.PlaneGeometry(25, 4.4), new THREE.MeshBasicMaterial({ map: toTex(titleCanvas()), transparent: true, depthWrite: false, color: new THREE.Color(1.7, 1.6, 1.5), fog: false }));
+  const medRim = new THREE.Mesh(new THREE.TorusGeometry(MR, 0.32, 10, 128), rimMat); medRim.position.z = 0.05; title.add(medRim);
+  const text = new THREE.Mesh(new THREE.PlaneGeometry(23, 4.0), new THREE.MeshBasicMaterial({ map: toTex(titleCanvas()), transparent: true, depthWrite: false, color: new THREE.Color(1.15, 1.08, 1.0), fog: false })); // crisp, not glowing
   text.position.z = 0.5; title.add(text);
   const beastBronze = new THREE.MeshStandardMaterial({ color: 0x5a4636, metalness: 0.85, roughness: 0.38, bumpMap: toTex(scales, { srgb: false, repeat: [6, 6] }), bumpScale: 1.4 });
-  for (const [g, x, y, flip, s] of [['dragon', -10.5, 9.2, true, 8], ['lion', 10.5, 9.4, false, 7.5], ['kraken', -10.5, -9.2, false, 7], ['stag', 10.5, -9.4, true, 7.5]]) {
+  for (const [g, x, y, flip, s] of [['dragon', -6.6, 6.4, true, 4.8], ['lion', 6.6, 6.5, false, 4.6], ['kraken', -6.6, -6.3, false, 4.4], ['stag', 6.6, -6.4, true, 4.6]]) {
     // free-standing bronze figures: the domed relief mirrored front and back, turned slightly toward the centre
     const rel = beastRelief(g, { flip, res: 256, twoSided: true, inflate: 0.9 });
     const b = new THREE.Mesh(rel.geometry, beastBronze.clone()); b.material.alphaMap = toTex(rel.mask, { srgb: false }); b.material.alphaTest = 0.5; b.material.side = THREE.DoubleSide;
