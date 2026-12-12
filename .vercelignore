@@ -1,0 +1,10 @@
+# The CLI uploads the working tree and ignores .gitignore: keep the copyrighted music, the reference frames
+# and local outputs out of every deployment
+public/audio
+refs
+recording
+compare
+docs
+scripts
+dist
+.world-check

@@ -14,9 +14,12 @@ const inCity = (x, z, pad = 0) => {
   return u * u + v * v < 1;
 };
 const isLake = (x, z) => Math.hypot((x - 14) / 9, (z - 30) / 6) < 1;
+// bays above-left and below-left of the city, so it sits on a peninsula as in the reference
+const isBay = (x, z) => Math.hypot((x + 8) / 26, (z + 34) / 11) < 1 || Math.hypot((x + 14) / 30, (z - 38) / 12) < 1;
+const isWater = (x, z) => x < coast(z) || isLake(x, z) || isBay(x, z);
 const STEP = 0.45;
 function heightRawS(x, z) {
-  if (x < coast(z) || isLake(x, z) || inCity(x, z, 0.6)) return -1;
+  if (isWater(x, z) || inCity(x, z, 0.6)) return -1;
   return heightQ(x, z, true);
 }
 function heightQ(x, z, raw = false) {
@@ -35,9 +38,16 @@ export function buildSouth() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 64, 32), new THREE.MeshBasicMaterial({ map: toTex(skyCanvas(16, [14, 18, 26], [40, 46, 58], [190, 180, 170])), side: THREE.BackSide, fog: false, depthWrite: false }));
   sky.renderOrder = -1; group.add(sky);
   const seaTex = toTex(seaCanvas(15, 1024, 1024, '#3c6aa0', 'rgba(170,205,240,'), { repeat: [30, 30] });
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000, 100, 100), new THREE.MeshStandardMaterial({ map: seaTex, roughness: 0.3, metalness: 0.2, color: 0x9fb2c8, emissive: 0x4a80c0, emissiveIntensity: 0.8, emissiveMap: seaTex }));
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000, 100, 100), new THREE.MeshStandardMaterial({ map: seaTex, roughness: 0.3, metalness: 0.2, color: 0x3a4c5c, emissive: 0x1c3048, emissiveIntensity: 0.5, emissiveMap: seaTex })); // dark muted navy, as in the reference
   sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; sea.receiveShadow = true; group.add(sea);
-  const base = new THREE.Mesh(new THREE.PlaneGeometry(300, 300, 40, 40), new THREE.MeshStandardMaterial({ color: 0x241e1a, roughness: 1 }));
+  // the dark under-plane fills gaps between land tiles; cut away over water so the sea shows (it used to cover it)
+  const baseGeo = new THREE.PlaneGeometry(300, 300, 150, 150), bp = baseGeo.attributes.position, landTris = [];
+  for (let i = 0, ix = baseGeo.index.array; i < ix.length; i += 3) {
+    const cx = (bp.getX(ix[i]) + bp.getX(ix[i + 1]) + bp.getX(ix[i + 2])) / 3, cz = -(bp.getY(ix[i]) + bp.getY(ix[i + 1]) + bp.getY(ix[i + 2])) / 3;
+    if (!isWater(cx, cz) || inCity(cx, cz, 0.6)) landTris.push(ix[i], ix[i + 1], ix[i + 2]);
+  }
+  baseGeo.setIndex(landTris);
+  const base = new THREE.Mesh(baseGeo, new THREE.MeshStandardMaterial({ color: 0x241e1a, roughness: 1 }));
   base.rotation.x = -Math.PI / 2; base.position.y = -0.3; group.add(base);
 
   // ---------- tiles ----------
@@ -46,7 +56,7 @@ export function buildSouth() {
     let x = -110 + R() * 2;
     while (x < 120) {
       const w = 1.2 + R() * 2, cx = x + w / 2, cz = z + rowD / 2; x += w;
-      if (cx < coast(cz) || isLake(cx, cz) || inCity(cx, cz, 0.6)) continue;
+      if (isWater(cx, cz) || inCity(cx, cz, 0.6)) continue;
       tiles.push({ cx, cz, w, h: heightQ(cx, cz), shade: 0.8 + R() * 0.25, jy: (R() - 0.5) * 0.05, rx: (R() - 0.5) * 0.02, rz: (R() - 0.5) * 0.02 });
     }
   }
@@ -68,7 +78,7 @@ export function buildSouth() {
   const pines = [];
   for (let i = 0; i < 140000 && pines.length < 20000; i++) {
     const x = -60 + R() * 170, z = -100 + R() * 200;
-    if (x < coast(z) + 3 || isLake(x, z) || inCity(x, z, 6)) continue;
+    if (x < coast(z) + 3 || isLake(x, z) || isBay(x, z) || inCity(x, z, 6)) continue;
     if (x > -32 && x < 4 && z > 4 && z < 34) continue; // keep the camera's run-up to the gate clear
     if (fbm(x * 0.04 + 5, z * 0.04, 3) < 0.47) continue;
     pines.push([x, tileH(x, z), z, 0.8 + R() * 0.7, R() * TAU]);
