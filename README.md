@@ -147,7 +147,11 @@ tilt-shift look), camera motion blur, a light vignette, and night instead of day
 - The credit cards are transcribed from the reference (names, roles, positions, timing), each with its own device
   drawn here (the reference's exact icons were not copied). Edit `CREDITS` in `src/timeline.js`. There is no HBO logo.
 
-## Credits
+## License and credits
+
+The code is MIT-licensed (`LICENSE`). That covers this code only: Game of Thrones, its title, the title
+sequence's design and its music belong to HBO, and the lockup is Vishal Sharai's mark.
+
 
 - three.js (MIT). Cinzel and Uncial Antiqua fonts (SIL Open Font License), self-hosted from Google Fonts.
 - The lockup (`public/brand/vs-lockup.svg`) is Vishal Sharai's mark, from the portfolio repo's `develop` branch (`src/assets/brand/identity/lockup-static.svg`), recoloured to the credits' gold.
