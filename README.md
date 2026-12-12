@@ -1,12 +1,36 @@
-![The breach in the Wall](docs/still-10.5.jpg)
-
 # Clockwork Realm
 
+**Live demo: [clockwork-realm.vishalsharai.com](https://clockwork-realm.vishalsharai.com/)**
+
+![The breach in the Wall](docs/still-10.5.jpg)
+
+## Credits
+
+**Game of Thrones**
+
+- *Game of Thrones* is an HBO series created by David Benioff and D. B. Weiss, based on *A Song of Ice and Fire*
+  by George R. R. Martin. The show, its name, its characters and its title sequence belong to HBO.
+- The Season 8 main title sequence recreated here was designed by Elastic for HBO (creative director Angus Wall,
+  art director Kirk Shintani). The cast and crew names on the credit cards are transcribed from it.
+- This is an unofficial fan recreation, made for study. It is not affiliated with or endorsed by HBO or Elastic.
+
+**Music**
+
+- The *Game of Thrones* main title theme is composed by Ramin Djawadi (© HBO). It is not in this repository or the
+  live demo, which plays an original synthesized clockwork score instead. To hear the theme locally from your own
+  copy of the titles, see [Music](#music).
+
+**This recreation**
+
+- Built in three.js by Vishal Sharai ([x.com/vishalsharai](https://x.com/vishalsharai)). The code is MIT-licensed.
+
+## About
+
 A procedural three.js recreation of the Season 8 *Game of Thrones* opening titles: the astrolabe sun, the broken
-Wall, Last Hearth sinking into its spiral, the road south, Winterfell winding up out of the map, the weirwood, the
+Wall, Last Hearth's castle rising out of its spiral, the road south, Winterfell winding up out of the map, the weirwood, the
 crypts, King's Landing and the Red Keep's clockwork, the Iron Throne, the title emblem and the closing cards.
 113 seconds (the 108 s titles plus a closing credit), looping.
-Every mesh and texture is generated in code. No image, model or music file ships.
+Every mesh and texture is generated in code; the only shipped files are two fonts and the author's logo. No music ships.
 
 ## Run
 
@@ -147,10 +171,10 @@ tilt-shift look), camera motion blur, a light vignette, and night instead of day
 - The credit cards are transcribed from the reference (names, roles, positions, timing), each with its own device
   drawn here (the reference's exact icons were not copied). Edit `CREDITS` in `src/timeline.js`. There is no HBO logo.
 
-## License and credits
+## License and third-party credits
 
 The code is MIT-licensed (`LICENSE`). That covers this code only: Game of Thrones, its title, the title
-sequence's design and its music belong to HBO, and the lockup is Vishal Sharai's mark.
+sequence's design and its music belong to HBO (see [Credits](#credits)), and the lockup is Vishal Sharai's mark.
 
 
 - three.js (MIT). Cinzel and Uncial Antiqua fonts (SIL Open Font License), self-hosted from Google Fonts.
