@@ -228,7 +228,7 @@ export function buildNorth() {
     for (const [a, b, c, d] of [[-3, -2.6, 3.4, -2.6], [3.4, -2.6, 3.4, 2.6], [3.4, 2.6, -3, 2.6], [-3, 2.6, -3, -2.6]]) lhCastle.add(placeBetween(new THREE.Mesh(wallGeometry(Math.hypot(c - a, d - b), 2.2, 0.6), darkStone), a, b, c, d));
     lhCastle.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
   }
-  lhGroup.add(lhCastle);
+  lhCastle.scale.setScalar(1.5); lhGroup.add(lhCastle); // the reference's castle is large for its mound
   function updateLH(t) {
     // the cut at 16.56 lands on the funnel pit with the castle at its bottom; it winds back up into the mound
     const s = t < 16.56 ? 0 : 1 - smooth(17.3, 18.55, t);
