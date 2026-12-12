@@ -9,3 +9,4 @@ recording
 public/audio
 .DS_Store
 __pycache__
+.vercel
