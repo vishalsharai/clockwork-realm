@@ -193,6 +193,7 @@ const hermite = (k, t, prop) => {
 };
 
 const look = new THREE.Vector3(), bgColor = new THREE.Color(), fog = new THREE.FogExp2(0, 0);
+window.__cam = () => ({ p: camera.position.toArray(), l: look.toArray(), fov: camera.fov }); // the camera now, for scripts/matchmove.mjs --add
 scene.fog = fog;
 let active = null;
 const ui = document.getElementById('ui');

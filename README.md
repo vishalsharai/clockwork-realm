@@ -144,13 +144,16 @@ references, then render, compare and fix rounds.
   sweeping through the camera (and the camera grazing a band's radius in the title close-up), and depth of field
   focused past Last Hearth. Now, on the 1080p recording against the supplied video (0 to 107 s; after that the
   reference shows an HBO promo poster): brightness curves correlate at 0.95, no brightness jumps the reference lacks,
-  no stray black frames, mean per-frame SSIM 0.48 (median 0.46, lowest tenth of frames 0.32).
+  no stray black frames, mean per-frame SSIM 0.48 (median 0.46, lowest tenth of frames 0.32, no second below 0.29).
   The only frozen runs are the two closing cards, which hold still in the reference too.
-- `node scripts/matchmove.mjs --ref path/to/original.mp4` refines every camera key against the reference: it nudges
+- `node scripts/matchmove.mjs --ref path/to/original.mp4 [--add 14.5,28] [--write]` refines every camera key against
+  the reference (`--add` first inserts keys at weak moments, seeded from the current path; `--write` patches
+  `src/timeline.js`): it nudges
   each key's position, look target and field of view, renders that exact frame and keeps a change only when SSIM
   against the reference frame rises (it never drops a camera below 60% of its height). Two passes over all 66 keys
   raised their mean SSIM from 0.42 to 0.50; the few keys it drove into terrain or props (it scores key frames, not the
-  path between them) were moved clear by hand, checked with the frame-by-frame run.
+  path between them) were moved clear by hand, checked with the frame-by-frame run. Six keys added at the weakest
+  seconds (14.5, 15.2, 28, 29.1, 55, 61.6 s) lifted the lowest second from 0.26 to 0.29.
 - `node scripts/skin-check.mjs <prefix>` then `python3 scripts/skin-check.py <prefix>` render the beasts with and
   without their scale skin and measure fine surface detail (mean high-pass contrast inside each beast): ×1.29 on a
   title figure, ×1.15 and ×1.08 on the band beasts. Edge-pixel counts do not move, since the skin adds shading, not
