@@ -27,11 +27,12 @@ for (const k of todo) {
   const refPng = join(dir, `r${k.t}.png`);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(k.t + 1e-3), '-i', REF, '-frames:v', '1', '-vf', 'scale=640:360', refPng]);
   let v = await get(k), best = await score(k, refPng); const start = best;
-  const dist = Math.hypot(v[0] - v[3], v[1] - v[4], v[2] - v[5]);
+  const dist = Math.hypot(v[0] - v[3], v[1] - v[4], v[2] - v[5]), floorY = v[1] > 0 ? v[1] * 0.6 : -Infinity;
   let step = [0.06, 0.06, 0.06, 0.08, 0.08, 0.08].map((s) => s * dist).concat(3);
   for (let r = 0; r < ROUNDS; r++) {
     for (let i = 0; i < 7; i++) for (const dir of [1, -1]) {
       const w = v.slice(); w[i] += dir * step[i]; if (i === 6) w[6] = Math.min(75, Math.max(20, w[6]));
+      if (i === 1 && w[1] < floorY) continue; // never drop a camera into the ground it flies over
       await set(k, w); const s = await score(k, refPng);
       if (s > best + 0.002) { best = s; v = w; } else await set(k, v);
     }
