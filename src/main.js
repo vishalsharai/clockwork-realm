@@ -141,7 +141,7 @@ const sets = {
   astro: buildAstrolabe(), north: buildNorth(), wf: buildWinterfell(), south: buildSouth(), mech: buildMechanism(), throne: buildThrone(),
 };
 for (const s of Object.values(sets)) { s.group.visible = false; scene.add(s.group); }
-window.__sets = sets; // handy in devtools
+window.__sets = sets; window.__shots = SHOTS; // handy in devtools (and scripts/matchmove.mjs)
 window.__post = { dofPass: () => dof, render: () => composer.render(0) }; // ditto
 
 // The map lies on the inside of a sphere, as in the reference: distant land curves up into the sky.
